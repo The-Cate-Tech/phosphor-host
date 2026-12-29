@@ -1,0 +1,12 @@
+[package]
+name = "phosphor-host-helper"
+description = "The only part of Phosphor Host that runs as root: one narrow job at a time"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+libc = "0.2"

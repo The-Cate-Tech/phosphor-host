@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+  "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- One action per job of the helper; pkexec picks it by the first argument. -->
+<policyconfig>
+  <vendor>Cate-Tech</vendor>
+  <vendor_url>https://github.com/The-Cate-Tech/phosphor-host</vendor_url>
+  <icon_name>io.github.the_cate_tech.PhosphorHost</icon_name>
+  <action id="io.github.the_cate_tech.PhosphorHost.setup">
+    <description>Set up this computer to host a site</description>
+    <message>Phosphor Host needs your permission to start the site and open its ports in the firewall.</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/phosphor-host-helper</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">setup</annotate>
+  </action>
+  <action id="io.github.the_cate_tech.PhosphorHost.firewall">
+    <description>Change which ports are open for the site</description>
+    <message>Phosphor Host needs your permission to change its ports in the firewall.</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/phosphor-host-helper</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">firewall</annotate>
+  </action>
+  <action id="io.github.the_cate_tech.PhosphorHost.service">
+    <description>Start or stop the site</description>
+    <message>Phosphor Host needs your permission to start or stop the site.</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/phosphor-host-helper</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">service</annotate>
+  </action>
+</policyconfig>

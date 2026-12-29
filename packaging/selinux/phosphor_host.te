@@ -1,0 +1,63 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Dennis Walter Godowsky
+#
+# The site runs in a domain of its own. It can touch its own data, the web ports and the
+# name services, and nothing else: not home folders, not other programs' data.
+policy_module(phosphor_host, 1.0.0)
+
+type phosphor_host_t;
+type phosphor_host_exec_t;
+init_daemon_domain(phosphor_host_t, phosphor_host_exec_t)
+init_nnp_daemon_domain(phosphor_host_t)
+
+type phosphor_host_var_lib_t;
+files_type(phosphor_host_var_lib_t)
+
+type phosphor_host_run_t;
+files_pid_file(phosphor_host_run_t)
+
+type phosphor_host_tmp_t;
+files_tmp_file(phosphor_host_tmp_t)
+
+allow phosphor_host_t self:capability net_bind_service;
+allow phosphor_host_t self:process signal_perms;
+allow phosphor_host_t self:fifo_file rw_fifo_file_perms;
+allow phosphor_host_t self:unix_stream_socket create_stream_socket_perms;
+allow phosphor_host_t self:tcp_socket create_stream_socket_perms;
+allow phosphor_host_t self:udp_socket create_socket_perms;
+allow phosphor_host_t self:netlink_route_socket r_netlink_socket_perms;
+
+manage_dirs_pattern(phosphor_host_t, phosphor_host_var_lib_t, phosphor_host_var_lib_t)
+manage_files_pattern(phosphor_host_t, phosphor_host_var_lib_t, phosphor_host_var_lib_t)
+# SQLite shares its write-ahead index through a memory map.
+allow phosphor_host_t phosphor_host_var_lib_t:file map;
+files_var_lib_filetrans(phosphor_host_t, phosphor_host_var_lib_t, dir)
+
+manage_dirs_pattern(phosphor_host_t, phosphor_host_run_t, phosphor_host_run_t)
+manage_sock_files_pattern(phosphor_host_t, phosphor_host_run_t, phosphor_host_run_t)
+
+manage_dirs_pattern(phosphor_host_t, phosphor_host_tmp_t, phosphor_host_tmp_t)
+manage_files_pattern(phosphor_host_t, phosphor_host_tmp_t, phosphor_host_tmp_t)
+files_tmp_filetrans(phosphor_host_t, phosphor_host_tmp_t, { dir file })
+
+corenet_tcp_bind_generic_node(phosphor_host_t)
+corenet_udp_bind_generic_node(phosphor_host_t)
+corenet_tcp_bind_http_port(phosphor_host_t)
+corenet_tcp_bind_http_cache_port(phosphor_host_t)
+corenet_tcp_bind_all_unreserved_ports(phosphor_host_t)
+corenet_tcp_connect_http_port(phosphor_host_t)
+sysnet_dns_name_resolve(phosphor_host_t)
+sysnet_read_config(phosphor_host_t)
+
+files_read_etc_files(phosphor_host_t)
+fs_getattr_xattr_fs(phosphor_host_t)
+dev_read_urand(phosphor_host_t)
+miscfiles_read_localization(phosphor_host_t)
+miscfiles_read_generic_certs(phosphor_host_t)
+logging_send_syslog_msg(phosphor_host_t)
+
+# Rust's runtime looks here once at the start to count processors, and does fine without.
+gen_require(`
+	type cgroup_t;
+')
+dontaudit phosphor_host_t cgroup_t:dir search_dir_perms;

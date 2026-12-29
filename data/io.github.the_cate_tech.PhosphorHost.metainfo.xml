@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.the_cate_tech.PhosphorHost</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later AND AGPL-3.0-or-later</project_license>
+  <name>Phosphor Host</name>
+  <summary>Run your own social site (beta)</summary>
+  <developer id="io.github.the_cate_tech">
+    <name>Dennis Godowsky (Cate-Tech)</name>
+  </developer>
+  <description>
+    <p>
+      BETA: Host stays in beta until version 1.0, after an outside security review. Start with
+      the people in your home, and make backups.
+    </p>
+    <p>
+      A small social site for friends and family that runs on your own computer or server. Set it
+      up with one button, hand out invites, and decide how much everyone can store.
+    </p>
+    <ul>
+      <li>Invite only: every invite works once, for 24 hours. No email address needed</li>
+      <li>Members design their own page: About Me, top music, movies and creators, colors, letters, backgrounds</li>
+      <li>Photos, videos, posts and comments, on phones too, with nothing to install</li>
+      <li>You set how many photos and videos each person gets, how long, how big, and which kinds</li>
+      <li>A free name with a padlock (HTTPS), even for a site that only works at home</li>
+      <li>Encrypted backups that are read back to make sure they're whole</li>
+      <li>Works on a server without a desktop too: phosphor-host setup</li>
+    </ul>
+    <p>
+      No ads, no tracking, no telemetry. Where a photo or video was taken is removed on upload.
+    </p>
+  </description>
+  <launchable type="desktop-id">io.github.the_cate_tech.PhosphorHost.desktop</launchable>
+  <provides>
+    <binary>phosphor-host</binary>
+  </provides>
+  <url type="homepage">https://github.com/The-Cate-Tech/phosphor-host</url>
+  <url type="bugtracker">https://github.com/The-Cate-Tech/phosphor-host/issues</url>
+  <url type="vcs-browser">https://github.com/The-Cate-Tech/phosphor-host</url>
+  <content_rating type="oars-1.1">
+    <content_attribute id="social-chat">intense</content_attribute>
+  </content_rating>
+  <requires>
+    <display_length compare="ge">360</display_length>
+  </requires>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+    <control>touch</control>
+  </supports>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Your site at a glance</caption>
+      <image type="source" width="1060" height="740">https://raw.githubusercontent.com/The-Cate-Tech/phosphor-host/main/docs/screenshots/overview.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>A member's own page, in their own design</caption>
+      <image type="source" width="1060" height="740">https://raw.githubusercontent.com/The-Cate-Tech/phosphor-host/main/docs/screenshots/profile.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Decide how much everyone can store</caption>
+      <image type="source" width="1060" height="740">https://raw.githubusercontent.com/The-Cate-Tech/phosphor-host/main/docs/screenshots/space.png</image>
+    </screenshot>
+  </screenshots>
+  <branding>
+    <color type="primary" scheme_preference="light">#8ff0b5</color>
+    <color type="primary" scheme_preference="dark">#17613c</color>
+  </branding>
+  <releases>
+    <release version="0.1.0" date="2026-12-29" type="development">
+      <description>
+        <p>First beta. Invites, member pages with their own design, photos, videos, posts, comments, limits, free names with HTTPS, encrypted backups, and the same from the terminal.</p>
+      </description>
+    </release>
+  </releases>
+</component>

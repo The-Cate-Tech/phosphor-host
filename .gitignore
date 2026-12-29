@@ -1,0 +1,10 @@
+/target/
+/dist/
+/vendor/
+/.cargo/
+__pycache__/
+*.rpm
+*.AppImage
+/packaging/selinux/*.pp
+/packaging/selinux/*.bz2
+/packaging/selinux/tmp/

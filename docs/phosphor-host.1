@@ -1,0 +1,38 @@
+.\" SPDX-License-Identifier: GPL-3.0-or-later
+.TH PHOSPHOR-HOST 1 "December 2026" "Phosphor Host 0.1.0" "Phosphor"
+.SH NAME
+phosphor-host \- run your own small social site (beta)
+.SH SYNOPSIS
+.B phosphor-host
+.RI [ command ]
+.SH DESCRIPTION
+Without a command it opens the window. With one it does the same from a terminal, also over
+SSH on a server without a desktop.
+.SH FIRST START
+.TP
+.BR "phosphor-host setup " [\fINAME\fR]
+Starts the service, opens ports 80 and 443 for the home network, and prints the invite for
+your own account.
+.TP
+.B phosphor-host invite \fINOTE\fR
+Makes an invite for one person: one use, 24 hours.
+.TP
+.BR "phosphor-host address " "\fINAME\fR " "desec" | "duckdns" | "own home" | "tailscale" | "public"
+Gives the site a name and a certificate.
+.PP
+.B phosphor-host --help
+lists every command.
+.SH ENVIRONMENT
+.TP
+.B PHOSPHOR_HOST_PASSPHRASE
+The passphrase for backup, check-backup and restore, for use in scripts.
+.SH FILES
+.TP
+.I /var/lib/phosphor-host
+The site: database, photos, videos, certificate. Kept when the package is removed.
+.TP
+.I /etc/phosphor-host/owner
+The user IDs that may manage the site from this computer.
+.SH SEE ALSO
+.BR journalctl (1):
+journalctl \-u phosphor\-hostd

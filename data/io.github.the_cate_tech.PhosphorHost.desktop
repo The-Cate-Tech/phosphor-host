@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Phosphor Host
+GenericName=Social Site Host
+Comment=Run your own small social site for friends and family (beta)
+Exec=phosphor-host
+Icon=io.github.the_cate_tech.PhosphorHost
+Terminal=false
+Categories=Network;
+Keywords=social;website;server;host;family;friends;invite;community;selfhost;
+StartupNotify=true
+StartupWMClass=io.github.the_cate_tech.PhosphorHost

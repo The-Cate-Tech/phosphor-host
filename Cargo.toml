@@ -1,0 +1,17 @@
+[workspace]
+resolver = "2"
+members = ["crates/phosphor-hostd", "crates/phosphor-host", "crates/phosphor-host-helper"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+authors = ["Dennis Walter Godowsky"]
+license = "GPL-3.0-or-later"
+repository = "https://github.com/The-Cate-Tech/phosphor-host"
+rust-version = "1.92"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
