@@ -122,10 +122,7 @@ impl Win {
 
     fn look_for_update(self: &Rc<Self>, b: &gtk::Button, ready: &Rc<Cell<bool>>) {
         if ready.get() {
-            if gio::AppInfo::create_from_commandline("gnome-software --mode=updates", None, gio::AppInfoCreateFlags::NONE)
-                .and_then(|a| a.launch(&[], gio::AppLaunchContext::NONE))
-                .is_err()
-            {
+            if !phosphor_host::open_software() {
                 self.say("Install it in a terminal with: sudo dnf upgrade phosphor-host");
             }
             return;

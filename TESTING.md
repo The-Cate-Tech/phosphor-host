@@ -26,3 +26,11 @@ python3 tests/certificate.py target/debug/phosphor-hostd FOLDER_WITH_PEBBLE
 - [ ] Videos from real phones (an iPhone, a Pixel), and photos above 50 megapixels
 - [ ] A drive running full
 - [ ] Safari and Firefox
+
+## The update check after the change of 2026-12-30 (not released)
+
+By Claude, in a cloud container. Dennis has not tested it.
+
+- Tested: its unit tests for reading PackageKit's and dnf's answers pass.
+- Tested with Phosphor Mic, not with Phosphor Host: the two commands themselves, on Rocky 10.3 as an ordinary account with a signed test repository offering a newer version. `pkcon -p get-updates` reported it; `dnf -q --assumeno check-update` exited with 0 and reported nothing.
+- Not tested: the button clicked in Phosphor Host's window; opening Discover on KDE; Fedora. No RPM was built from this change.

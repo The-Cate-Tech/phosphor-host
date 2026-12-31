@@ -172,8 +172,53 @@ pub enum Update {
     Ready(String),
 }
 
-/// Ask the Phosphor repository, only when someone clicks. Installing is GNOME Software's job.
+/// PackageKit's answer. It is the service behind GNOME Software and KDE Discover and holds the
+/// repository's key, so an ordinary account gets a real answer from it (the suite's rule:
+/// SOFTWARE-MANAGERS.md in The-Cate-Tech/phosphor-packages). `pkcon -p get-updates` exits with 5
+/// when nothing is waiting and lists "Kind  name-version-release.arch (repository)" otherwise.
+/// `None`: it couldn't be asked, so dnf gets the question.
+pub fn read_packagekit(code: Option<i32>, out: &str) -> Option<Update> {
+    match code {
+        Some(5) => Some(Update::Newest),
+        Some(0) => Some(
+            out.split_whitespace()
+                .find_map(|t| {
+                    let v = t.strip_prefix("phosphor-host-")?;
+                    if !v.starts_with(|c: char| c.is_ascii_digit()) {
+                        return None;
+                    }
+                    let v = v.rsplit(':').next().unwrap_or(v);
+                    Some(Update::Ready(v.split('-').next().unwrap_or(v).to_string()))
+                })
+                .unwrap_or(Update::Newest),
+        ),
+        _ => None,
+    }
+}
+
+/// dnf run by an ordinary account skips a signed repository whose key isn't in that account's
+/// cache, and still exits with 0. That must never read as "the newest".
+pub fn dnf_skipped(err: &str) -> bool {
+    err.contains("GPG") || err.contains("Ignoring repositories")
+}
+
+/// The software manager's updates page: Discover on KDE, GNOME Software elsewhere, whichever
+/// of the two is installed.
+pub fn open_software() -> bool {
+    let gnome: (&str, &[&str]) = ("gnome-software", &["--mode=updates"]);
+    let kde: (&str, &[&str]) = ("plasma-discover", &["--mode", "update"]);
+    let on_kde = std::env::var("XDG_CURRENT_DESKTOP").is_ok_and(|d| d.to_uppercase().contains("KDE"));
+    let order = if on_kde { [kde, gnome] } else { [gnome, kde] };
+    order.iter().any(|(app, args)| std::process::Command::new(app).args(*args).spawn().is_ok())
+}
+
+/// Ask the system's package service, then dnf, only when someone clicks. Installing is the
+/// software manager's job.
 pub fn check_update() -> Result<Update, String> {
+    let pk = Command::new("pkcon").args(["-p", "get-updates"]).env("LC_ALL", "C").stdin(std::process::Stdio::null()).output();
+    if let Some(u) = pk.ok().and_then(|o| read_packagekit(o.status.code(), &String::from_utf8_lossy(&o.stdout))) {
+        return Ok(u);
+    }
     let try_repo = |only: &[&str]| {
         Command::new("dnf")
             .args(["-q", "--assumeno", "check-update", "--refresh"])
@@ -187,6 +232,9 @@ pub fn check_update() -> Result<Update, String> {
     if !matches!(o.status.code(), Some(0 | 100)) {
         o = try_repo(&[])?;
     }
+    if dnf_skipped(&String::from_utf8_lossy(&o.stderr)) {
+        return Err("couldn\u{2019}t check from this account. Your software app shows any update".into());
+    }
     match o.status.code() {
         Some(0) => Ok(Update::Newest),
         Some(100) => {
@@ -195,5 +243,28 @@ pub fn check_update() -> Result<Update, String> {
             Ok(Update::Ready(v.split('-').next().unwrap_or(v).to_string()))
         }
         _ => Err(String::from_utf8_lossy(&o.stderr).lines().next().unwrap_or("dnf couldn't look").to_string()),
+    }
+}
+
+#[cfg(test)]
+mod update_check_tests {
+    use super::*;
+
+    #[test]
+    fn packagekits_answers_are_understood() {
+        assert!(matches!(read_packagekit(Some(5), "There are no updates available at this time.\n"), Some(Update::Newest)));
+        assert!(matches!(
+            read_packagekit(Some(0), "Results:\nAvailable    phosphor-host-1:0.9.1-1.el10.x86_64 (phosphor)\n"),
+            Some(Update::Ready(v)) if v == "0.9.1"
+        ));
+        assert!(matches!(read_packagekit(Some(0), "Security bash-5.2-1.el10.x86_64 (baseos)\n"), Some(Update::Newest)));
+        assert!(read_packagekit(Some(7), "").is_none());
+    }
+
+    #[test]
+    fn a_repository_dnf_skipped_is_never_the_newest() {
+        assert!(dnf_skipped("Importing GPG key 0xA53D7305:\n"));
+        assert!(dnf_skipped("Ignoring repositories: phosphor"));
+        assert!(!dnf_skipped(""));
     }
 }
