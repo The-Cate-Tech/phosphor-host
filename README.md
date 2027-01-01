@@ -54,6 +54,8 @@ For family far away the site has to be public: your router has to pass ports 80 
 
 The code, tests and documents of 0.1.0 were written by Claude Opus 5.6 (Anthropic) from Dennis Godowsky's idea and decisions (DECISIONS.md says which are whose). What was tested, by the AI and on what, and what nobody has tested yet, is in [TESTING.md](TESTING.md). No person has reviewed the code line by line yet. The app itself contains no AI and talks to none.
 
+The policy for the whole suite: [AI-POLICY.md](AI-POLICY.md).
+
 ## Licence
 
 The service is AGPL-3.0-or-later: someone who runs a changed version for others has to share the changes. The dashboard is GPL-3.0-or-later. See [LICENSING.md](LICENSING.md). Copyright (C) 2026 Dennis Walter Godowsky.
