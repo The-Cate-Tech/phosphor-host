@@ -2223,7 +2223,7 @@ dependencies = [
 
 [[package]]
 name = "phosphor-host"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "age",
  "gtk4",
@@ -2237,14 +2237,14 @@ dependencies = [
 
 [[package]]
 name = "phosphor-host-helper"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "libc",
 ]
 
 [[package]]
 name = "phosphor-hostd"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "argon2",
  "axum",

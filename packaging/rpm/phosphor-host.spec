@@ -3,7 +3,9 @@
 #
 # RPM for RHEL 10 / Rocky 10 / AlmaLinux 10. Built offline from the vendored
 # tarball, which carries this spec:
-#   rpmbuild -ta phosphor-host-0.1.0-vendored.tar.gz
+#   rpmbuild -ta phosphor-host-0.1.1-vendored.tar.gz
+# A package names the computer that built it; this says none.
+%global _buildhost localhost
 %global debug_package %{nil}
 %global app_id io.github.the_cate_tech.PhosphorHost
 # The window's libraries are recommended, not required: a server without a desktop
@@ -11,7 +13,7 @@
 %global __requires_exclude_from ^%{_libexecdir}/phosphor-host-window$
 
 Name:           phosphor-host
-Version:        0.1.0
+Version:        0.1.1
 Release:        1%{?dist}
 Summary:        Run your own small social site for friends and family (beta)
 # The service is AGPL-3.0-or-later, everything else GPL-3.0-or-later. The programs also
@@ -116,5 +118,8 @@ fi
 %{_datadir}/icons/hicolor/*/apps/%{app_id}.*
 
 %changelog
+* Fri Jan 01 2027 Dennis Walter Godowsky - 0.1.1-1
+- Check for updates gives a real answer
+
 * Tue Dec 29 2026 Dennis Walter Godowsky - 0.1.0-1
 - First beta
